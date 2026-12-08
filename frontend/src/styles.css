@@ -210,14 +210,21 @@ h3 {
   margin-top: 6px;
 }
 
-/* Authentication */
-.auth-page { 
-  min-height: 100vh; 
-  display: grid; 
-  place-items: center; 
-  padding: 24px; 
+/* Public pages */
+.home-page,
+.auth-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  row-gap: 32px;
+  padding: 24px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
 }
 
+/* Authentication */
 .auth-panel { 
   width: min(440px, 100%); 
   background: var(--bg-card); 
@@ -668,22 +675,10 @@ tr:hover td {
   box-shadow: none;
 }
 
-/* Home Page / Hero */
-.home-page {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 24px 24px 88px;
-  position: relative;
-}
-
+/* .dot attribution */
 .dot-footer {
-  position: absolute;
-  bottom: 24px;
-  left: 0;
-  right: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 7px;
@@ -712,10 +707,7 @@ tr:hover td {
   letter-spacing: -0.5px;
 }
 
-.auth-page .dot-footer {
-  position: fixed;
-}
-
+/* Home Page / Hero */
 .home-hero {
   width: 100%;
   max-width: 900px;
